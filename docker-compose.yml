@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    image: devops-cicd-monitoring-lab:local
+    environment:
+      APP_VERSION: ${APP_VERSION:-local}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
