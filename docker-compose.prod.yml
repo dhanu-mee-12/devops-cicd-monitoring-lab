@@ -1,0 +1,13 @@
+services:
+  api:
+    image: ghcr.io/${GITHUB_REPOSITORY:-your-org/devops-cicd-monitoring-lab}:${APP_VERSION:-latest}
+    environment:
+      APP_VERSION: ${APP_VERSION:-latest}
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
